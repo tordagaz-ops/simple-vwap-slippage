@@ -1,0 +1,41 @@
+# Smithery configuration
+# Docs: https://smithery.ai/docs/build/project-config
+#
+# `runtime: python` lets Smithery build and host this server from the repo
+# directly: it reads pyproject.toml and installs the package, then runs the
+# start command below. No Docker image or external host required.
+
+name: simple-vwap-slippage
+version: "0.1.0"
+description: >-
+  Bybit spot order books priced as VWAP: quote a market order's average fill
+  and its slippage in basis points, compare several sizes against one
+  snapshot, inspect the ladder and check an order against the pair's trading
+  rules. Public market data only, no API key.
+
+runtime: "python"
+
+startCommand:
+  type: "stdio"
+  configSchema:
+    type: "object"
+    required: []
+    additionalProperties: false
+    properties:
+      locale:
+        type: "string"
+        title: "Language"
+        description: >-
+          Language for tool descriptions, titles and error messages.
+          English is the default.
+        enum: ["en", "es", "ru"]
+        default: "en"
+  commandFunction: |-
+    (config) => ({
+      command: "python",
+      args: ["-m", "mcp_vwap_slippage"],
+      env: {
+        MCP_LOCALE: config.locale || "en",
+        MCP_TRANSPORT: "stdio"
+      }
+    })
