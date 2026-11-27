@@ -193,7 +193,9 @@ def test_live_a_small_buy_prices_near_the_ask():
     # order fills inside one level (61899.899999999994 vs 61899.9). Compare with
     # a relative slack instead of demanding exact float equality.
     assert book.best_ask * (1 - 1e-9) <= fill.vwap <= book.best_ask * 1.01
-    assert 0 <= fill.slippage < 0.01
+    # slippage is vwap / reference - 1, so a single-level fill can be a few ulp
+    # negative (-1.17e-16); that is float noise, not a fill below the ask.
+    assert -1e-9 <= fill.slippage < 0.01
 
 
 def test_live_a_small_sell_prices_near_the_bid():

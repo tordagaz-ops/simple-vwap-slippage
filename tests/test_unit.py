@@ -21,6 +21,7 @@ from mcp_vwap_slippage.bybit import (
     Book,
     BybitError,
     BybitClient,
+    Fill,
     Instrument,
     Level,
     check_constraints,
@@ -522,6 +523,23 @@ def test_slippage_curve_prices_every_size_against_the_same_book():
     # Slippage must grow with size on a book with finite depth.
     assert curve[0].slippage < curve[1].slippage < curve[2].slippage
     assert curve[0].reference_price == curve[2].reference_price
+
+
+def test_a_single_level_fill_never_reports_negative_slippage():
+    # Regression: vwap is quote_qty / base_qty, so a fill inside one level came
+    # back at -1.17e-16 and made every "slippage never decreases" comparison lie.
+    fill = Fill(
+        side="buy",
+        amount=1.0,
+        unit="quote",
+        base_qty=1.0,
+        quote_qty=99.99999999999999,
+        filled=1.0,
+        complete=True,
+        levels_consumed=1,
+        reference_price=100.0,
+    )
+    assert fill.slippage == 0.0
 
 
 def test_depth_summary_totals_both_sides():

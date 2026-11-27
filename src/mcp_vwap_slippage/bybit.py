@@ -513,8 +513,13 @@ class Fill:
         if vwap is None or reference is None or reference <= 0.0:
             return None
         if self.side == "buy":
-            return (vwap - reference) / reference
-        return (reference - vwap) / reference
+            value = (vwap - reference) / reference
+        else:
+            value = (reference - vwap) / reference
+        # ``vwap`` is quote_qty / base_qty, so filling inside one level can land
+        # at -1.2e-16. That is division noise, not a fill better than the touch,
+        # and it used to break any "slippage never decreases" comparison.
+        return 0.0 if -1e-9 < value < 0.0 else value
 
     @property
     def slippage_bps(self) -> float | None:
