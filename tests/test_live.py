@@ -189,7 +189,10 @@ def test_live_a_small_buy_prices_near_the_ask():
     fill = compute_fill(book, "buy", 1_000.0, "quote")
     assert fill.complete is True
     assert fill.vwap is not None
-    assert book.best_ask <= fill.vwap <= book.best_ask * 1.01
+    # vwap is quote_qty / base_qty and lands a few ulp below the ask when the
+    # order fills inside one level (61899.899999999994 vs 61899.9). Compare with
+    # a relative slack instead of demanding exact float equality.
+    assert book.best_ask * (1 - 1e-9) <= fill.vwap <= book.best_ask * 1.01
     assert 0 <= fill.slippage < 0.01
 
 
