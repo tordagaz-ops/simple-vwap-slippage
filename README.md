@@ -340,6 +340,20 @@ Four layers, each catching what the one below cannot:
 
 Public market data from the [Bybit V5 API](https://bybit-exchange.github.io/docs/v5/intro). This project is not affiliated with or endorsed by Bybit.
 
+## Free, and donations welcome
+
+This server is free: every tool can be called without payment, registration or
+an API key. If it saves you time or money, you can send a donation -- it goes
+straight to the developer, with no platform in between.
+
+| Network | Asset | Address |
+| --- | --- | --- |
+| Base | USDC / ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+| Ethereum | ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+
+Nothing in the code is gated on donations: no telemetry, no licence check, no
+expiring demo. The whole source is MIT-licensed.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
