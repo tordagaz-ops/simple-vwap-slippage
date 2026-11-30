@@ -357,7 +357,7 @@ licencia, sin demo que caduque. Todo el código está bajo licencia MIT.
 
 ## Relacionado
 
-El mismo mercado, con más alcance: **[FundingScope](https://fundingscope.45.15.176.8.nip.io/tools)** es un servidor MCP alojado para
+El mismo mercado, con más alcance: **[FundingScope](https://fundingscope.tech/tools)** es un servidor MCP alojado para
 la otra mitad de la imagen — diferenciales de financiación entre exchanges ordenados por
 rentabilidad anualizada, base del perpetuo frente al spot, interés abierto, deslizamiento VWAP
 sobre el libro real para un nocional dado, seguridad de tokens y tasas del Banco de Rusia, todo
