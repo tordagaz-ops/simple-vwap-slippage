@@ -354,6 +354,14 @@ straight to the developer, with no platform in between.
 Nothing in the code is gated on donations: no telemetry, no licence check, no
 expiring demo. The whole source is MIT-licensed.
 
+## Related
+
+Same market, wider view: **[FundingScope](https://fundingscope.45.15.176.8.nip.io/tools)** is a hosted MCP server for the paid
+half of the picture — cross-exchange funding spreads ranked by annualised yield, perp-vs-spot
+basis, open interest, book-walk VWAP slippage for a given notional, token safety and Bank of
+Russia rates, all behind one endpoint with a free trial key. This server stays free, standalone
+and needs no key; that one is for when a single call has to answer the whole question.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

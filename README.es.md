@@ -355,6 +355,15 @@ donación -- llega directamente al desarrollador, sin plataforma de por medio.
 Nada en el código depende de las donaciones: sin telemetría, sin comprobación de
 licencia, sin demo que caduque. Todo el código está bajo licencia MIT.
 
+## Relacionado
+
+El mismo mercado, con más alcance: **[FundingScope](https://fundingscope.45.15.176.8.nip.io/tools)** es un servidor MCP alojado para
+la otra mitad de la imagen — diferenciales de financiación entre exchanges ordenados por
+rentabilidad anualizada, base del perpetuo frente al spot, interés abierto, deslizamiento VWAP
+sobre el libro real para un nocional dado, seguridad de tokens y tasas del Banco de Rusia, todo
+en un solo endpoint con clave de prueba gratuita. Este servidor sigue siendo gratuito,
+autónomo y sin clave; aquel es para cuando una sola llamada debe responder la pregunta completa.
+
 ## Licencia
 
 MIT — ver [LICENSE](LICENSE).
